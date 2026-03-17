@@ -74,43 +74,43 @@ The system combines multiple AWS security services:
 ## 📸 Screenshots
 
 ### 1️⃣ CloudFormation — Stack Deployed
-![CloudFormation Stack Events](screenshots/01-cloudformation-stack-events.png)
-![CloudFormation Complete](screenshots/02-cloudformation-complete.png)
-![CloudFormation Resources](screenshots/03-cloudformation-resources.png)
+![CloudFormation Stack Events](screenshots/CloudFormation/01-cloudformation-stack-events.png)
+![CloudFormation Complete](screenshots/CloudFormation/02-cloudformation-complete.png)
+![CloudFormation Resources](screenshots/CloudFormation/03-cloudformation-resources.png)
 
 ---
 
 ### 2️⃣ IAM & S3 — Insecure Resources Created
-![IAM Admin Access](screenshots/04-iam-admin-access.png)
-![S3 Public Bucket](screenshots/05-s3-public-bucket.png)
+![IAM Admin Access](screenshots/IAM%20%20Insecure%20User/04-iam-admin-access.png)
+![S3 Public Bucket](screenshots/IAM%20%20Insecure%20User/05-s3-public-bucket.png)
 
 ---
 
 ### 3️⃣ GuardDuty — Threat Detection
-![GuardDuty Enabled](screenshots/06-guardduty-enabled.png)
-![GuardDuty Findings List](screenshots/07-guardduty-findings-list.png)
-![GuardDuty Finding Detail](screenshots/08-guardduty-finding-detail.png)
+![GuardDuty Enabled](screenshots/GuardDuty%20%20Threat%20Detection/06-guardduty-enabled.png)
+![GuardDuty Findings List](screenshots/GuardDuty%20%20Threat%20Detection/07-guardduty-findings-list.png)
+![GuardDuty Finding Detail](screenshots/GuardDuty%20%20Threat%20Detection/08-guardduty-finding-detail.png)
 
 ---
 
 ### 4️⃣ AWS Config — Compliance Check
-![Config Rules List](screenshots/09-config-rules-list.png)
-![Config NON_COMPLIANT](screenshots/10-config-noncompliant.png)
-![Config Resource Timeline](screenshots/11-config-resource-timeline.png)
+![Config Rules List](screenshots/AWS%20Config%20Compliance%20Check/09-config-rules-list.png)
+![Config NON_COMPLIANT](screenshots/AWS%20Config%20Compliance%20Check/10-config-noncompliant.png)
+![Config Resource Timeline](screenshots/AWS%20Config%20Compliance%20Check/11-config-resource-timeline.png)
 
 ---
 
 ### 5️⃣ Lambda — Security Audit Running
-![Lambda Function Overview](screenshots/12-lambda-function-overview.png)
-![Lambda Test Result](screenshots/13-lambda-test-result.png)
-![CloudWatch Logs](screenshots/14-cloudwatch-logs.png)
+![Lambda Function Overview](screenshots/Lambda%20Security%20Audit/12-lambda-function-overview.png)
+![Lambda Test Result](screenshots/Lambda%20Security%20Audit/13-lambda-test-result.png)
+![CloudWatch Logs](screenshots/Lambda%20Security%20Audit/14-cloudwatch-logs.png)
 
 ---
 
 ### 6️⃣ SNS — Alert Sent
-![SNS Topic](screenshots/15-sns-topic.png)
-![SNS Subscription](screenshots/16-sns-subscription.png)
-![SNS Email Alert](screenshots/17-sns-email-alert.png)
+![SNS Topic](screenshots/SNS%20Alert%20Sent/15-sns-topic.png)
+![SNS Subscription](screenshots/SNS%20Alert%20Sent/16-sns-subscription.png)
+![SNS Email Alert](screenshots/SNS%20Alert%20Sent/17-sns-email-alert.png)
 
 ---
 
