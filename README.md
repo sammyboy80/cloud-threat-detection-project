@@ -1,138 +1,177 @@
-\# 🚀 Cloud Threat Detection \& Security Audit (AWS)
+# 🚀 Cloud Threat Detection & Security Audit (AWS)
 
+This project simulates a real-world cloud security monitoring system for a healthcare company. It demonstrates how to detect threats, enforce compliance, and automate security audits using AWS services.
 
+---
 
-This project simulates a real-world cloud security monitoring system for a healthcare company.
+## 🧠 Project Overview
 
+A mid-sized healthcare company ("Medicover") is expanding rapidly in the cloud. The security team struggles to monitor risks such as:
 
+- Public S3 buckets exposing sensitive data
+- Overly permissive IAM users
+- Open security groups (0.0.0.0/0)
+- Suspicious login attempts
 
-\## 🧠 Project Overview
+This project builds an automated system to detect and respond to these risks in near real-time.
 
-A mid-sized healthcare company ("Medicover") is expanding rapidly in the cloud. The security team monitors risks such as:
+---
 
-\- Public S3 buckets exposing sensitive data
+## 🏗️ Architecture
 
-\- Overly permissive IAM users
+The system combines multiple AWS security services:
 
-\- Open security groups (0.0.0.0/0)
+- **CloudFormation** → Deploys intentionally insecure resources (for testing)
+- **GuardDuty** → Detects threats (e.g., brute force, malicious activity)
+- **AWS Config** → Identifies misconfigurations
+- **Lambda** → Performs custom security audits
+- **SNS** → Sends real-time alerts
 
-\- Suspicious login attempts
+---
 
+## 🔍 Key Features
 
+✅ Detects suspicious activity using GuardDuty
+✅ Identifies misconfigurations using AWS Config
+✅ Performs custom audits on IAM & S3 using Lambda
+✅ Sends real-time alerts via SNS
+✅ Uses Infrastructure as Code (CloudFormation)
 
-\## 🏗️ Architecture
+---
 
-\- CloudFormation → Deploys intentionally insecure resources
+## ⚙️ Services Used
 
-\- GuardDuty → Detects threats
+- AWS CloudFormation
+- Amazon GuardDuty
+- AWS Config
+- AWS Lambda
+- Amazon SNS
+- Amazon EC2
+- Amazon S3
+- AWS IAM
 
-\- AWS Config → Identifies misconfigurations
+---
 
-\- Lambda → Performs custom security audits
+## 🚨 Security Scenarios Simulated
 
-\- SNS → Sends real-time alerts
+- Public S3 bucket exposure
+- IAM user with AdministratorAccess
+- Open SSH access (0.0.0.0/0)
+- Suspicious API activity
 
+---
 
+## 🧪 How It Works
 
-\## ⚙️ Services Used
+1. Deploy insecure resources using CloudFormation
+2. Enable GuardDuty for threat detection
+3. Enable AWS Config rules for compliance checks
+4. Run Lambda function to audit IAM & S3
+5. Send alerts via SNS
 
-\- AWS CloudFormation
+---
 
-\- Amazon GuardDuty
+## 📸 Screenshots
 
-\- AWS Config
+### 1️⃣ CloudFormation — Stack Deployed
+![CloudFormation Stack Events](screenshots/01-cloudformation-stack-events.png)
+![CloudFormation Complete](screenshots/02-cloudformation-complete.png)
+![CloudFormation Resources](screenshots/03-cloudformation-resources.png)
 
-\- AWS Lambda
+---
 
-\- Amazon SNS
+### 2️⃣ IAM & S3 — Insecure Resources Created
+![IAM Admin Access](screenshots/04-iam-admin-access.png)
+![S3 Public Bucket](screenshots/05-s3-public-bucket.png)
 
-\- Amazon EC2
+---
 
-\- Amazon S3
+### 3️⃣ GuardDuty — Threat Detection
+![GuardDuty Enabled](screenshots/06-guardduty-enabled.png)
+![GuardDuty Findings List](screenshots/07-guardduty-findings-list.png)
+![GuardDuty Finding Detail](screenshots/08-guardduty-finding-detail.png)
 
-\- AWS IAM
+---
 
+### 4️⃣ AWS Config — Compliance Check
+![Config Rules List](screenshots/09-config-rules-list.png)
+![Config NON_COMPLIANT](screenshots/10-config-noncompliant.png)
+![Config Resource Timeline](screenshots/11-config-resource-timeline.png)
 
+---
 
-\## 🚨 Security Scenarios Simulated
+### 5️⃣ Lambda — Security Audit Running
+![Lambda Function Overview](screenshots/12-lambda-function-overview.png)
+![Lambda Test Result](screenshots/13-lambda-test-result.png)
+![CloudWatch Logs](screenshots/14-cloudwatch-logs.png)
 
-\- Public S3 bucket exposure
+---
 
-\- IAM user with AdministratorAccess
+### 6️⃣ SNS — Alert Sent
+![SNS Topic](screenshots/15-sns-topic.png)
+![SNS Subscription](screenshots/16-sns-subscription.png)
+![SNS Email Alert](screenshots/17-sns-email-alert.png)
 
-\- Open SSH access (0.0.0.0/0)
+---
 
-\- Suspicious API activity
-
-
-
-\## 💻 Sample Lambda Code
+## 💻 Sample Lambda Code
 
 ```python
-
 import boto3
 
-
-
 iam = boto3.client('iam')
-
 s3 = boto3.client('s3')
 
+def lambda_handler(event, context):
+    findings = []
 
+    users = iam.list_users()['Users']
+    for user in users:
+        policies = iam.list_attached_user_policies(UserName=user['UserName'])
+        for policy in policies['AttachedPolicies']:
+            if policy['PolicyName'] == 'AdministratorAccess':
+                findings.append(f"IAM user {user['UserName']} has admin access")
 
-def lambda\_handler(event, context):
+    buckets = s3.list_buckets()['Buckets']
+    for bucket in buckets:
+        findings.append(f"Checked bucket: {bucket['Name']}")
 
-&#x20;   findings = \[]
-
-&#x20;   users = iam.list\_users()\['Users']
-
-&#x20;   for user in users:
-
-&#x20;       policies = iam.list\_attached\_user\_policies(UserName=user\['UserName'])
-
-&#x20;       for policy in policies\['AttachedPolicies']:
-
-&#x20;           if policy\['PolicyName'] == 'AdministratorAccess':
-
-&#x20;               findings.append(f"IAM user {user\['UserName']} has admin access")
-
-&#x20;   buckets = s3.list\_buckets()\['Buckets']
-
-&#x20;   for bucket in buckets:
-
-&#x20;       findings.append(f"Checked bucket: {bucket\['Name']}")
-
-&#x20;   return findings
-
+    return findings
 ```
 
+---
 
+## 📚 Lessons Learned
 
-\## 📚 Lessons Learned
+- Importance of least privilege IAM
+- Continuous monitoring is critical in cloud environments
+- Automated detection reduces human error
+- Combining multiple tools improves security visibility
 
-\- Importance of least privilege IAM
+---
 
-\- Continuous monitoring is critical
+## 🧹 Cleanup
 
-\- Automated detection reduces human error
+1. Delete CloudFormation stack
+2. Disable GuardDuty
+3. Remove Config rules
+4. Delete Lambda function
+5. Delete SNS topic
 
+---
 
+## 🎯 Why This Project Matters
 
-\## 🧹 Cleanup
+This project demonstrates real-world cloud security engineering skills:
 
-\- Delete CloudFormation stack
+- Threat detection
+- Compliance monitoring
+- Security automation
+- Incident alerting
 
-\- Disable GuardDuty
+---
 
-\- Remove Config rules
+## 👨‍💻 Author
 
-\- Delete Lambda function
-
-\- Delete SNS topic
-
-
-
-\## 👨‍💻 Author
-
-sammyboy80
-
+**sammyboy80**
+[GitHub Profile](https://github.com/sammyboy80)
